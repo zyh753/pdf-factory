@@ -1,0 +1,21 @@
+[project]
+name = "pdf-factory"
+version = "0.2.0"
+description = "Windows textbook digitization"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "pymupdf>=1.26,<2",
+    "opencv-python>=4.10,<5",
+    "pillow>=11,<14",
+    "httpx>=0.28,<1",
+    "python-dotenv>=1,<2",
+    "pypandoc-binary>=1.17,<2",
+    "rapidocr-onnxruntime==1.2.3",
+]
+
+[project.scripts]
+pdf-factory = "pdf_factory.cli:main"
+
+[build-system]
+requires = ["uv_build>=0.13,<0.14"]
+build-backend = "uv_build"

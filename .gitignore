@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+tmp/
+.textbook-cache/
+.env
+factory/.tools/
+factory/.python/
+factory/.uv-cache/
+factory/input/
+factory/output/
