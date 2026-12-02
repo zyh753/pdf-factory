@@ -1,5 +1,13 @@
 # 在 Windows 部署 PDF Factory
 
+## Windows EXE 安装器
+
+从 [GitHub Releases](https://github.com/zyh753/pdf-factory/releases) 下载 `PDF-Factory-*-Windows-x64-Setup.exe` 并双击。安装后从开始菜单打开 PDF Factory，首次启动会联网配置 Python 3.12 和本地 OCR。若需要 MinerU 或 XeLaTeX，可在 PDF Factory 的开始菜单文件夹中运行「Install MinerU and XeLaTeX」。
+
+安装版默认将教材任务、输入和输出保存在 `%LOCALAPPDATA%\PDF Factory`。使用 DeepSeek 时可通过 GUI 保存本机的 API 密钥。
+
+## ZIP 或源码部署
+
 1. 将部署 ZIP 或 GitHub 源码 ZIP 解压到可写目录，例如 `D:\PDF-Factory`。
 2. 双击 `Start_GUI.cmd`。首次启动需要联网安装 Python 3.12、RapidOCR、MinerU 4.1 基础包及所需的 XeLaTeX。安装完成后自动打开界面，后续双击同一个文件即可。
 3. 如需检查依赖或使用 DeepSeek，在界面中打开「环境和 API 检查」或「配置 API 密钥」。每台设备单独配置密钥。

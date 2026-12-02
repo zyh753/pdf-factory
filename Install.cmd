@@ -20,19 +20,18 @@ echo Installing Python 3.12, PDF Factory, and RapidOCR...
 "%PDF_FACTORY_UV%" sync --locked
 if errorlevel 1 goto failed
 if not exist "input\" mkdir "input"
-if /i "%~1"=="--core-only" goto finished
+if /i "%~1"=="--core-only" goto ready
 echo Installing MinerU 4.1 basic...
 "%PDF_FACTORY_UV%" tool install --python ".venv\Scripts\python.exe" "mineru==4.1.7"
 if errorlevel 1 goto failed
 where xelatex.exe >nul 2>nul
-if not errorlevel 1 goto full_finished
-if exist "%LOCALAPPDATA%\Programs\MiKTeX\miktex\bin\x64\xelatex.exe" goto full_finished
+if not errorlevel 1 goto ready
+if exist "%LOCALAPPDATA%\Programs\MiKTeX\miktex\bin\x64\xelatex.exe" goto ready
 echo Installing MiKTeX and XeLaTeX for the current user...
 powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0Setup_Runtime.ps1"
 if errorlevel 1 goto failed
-:full_finished
+:ready
 type nul > ".venv\.pdf-factory-setup"
-:finished
 echo Setup finished. Open Start_GUI.cmd to use PDF Factory.
 if /i "%~2"=="--unattended" exit /b 0
 pause
