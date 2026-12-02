@@ -1,5 +1,5 @@
 # PDF Factory
-
+本项目代码完全由AI编写，可能会出现各种各样的问题！！！
 Windows 安装器可从 [GitHub Releases](https://github.com/zyh753/pdf-factory/releases) 下载。安装完成后从 Windows 开始菜单打开，首次启动需要联网配置依赖。
 
 在 Windows 10/11 x64 解压项目后双击 `Start_GUI.cmd`。首次联网安装依赖，完成后自动打开界面。部署 ZIP 已附带 uv，GitHub 源码首次启动会在项目目录内安装 uv。详见 [部署说明](DEPLOY.md)。
