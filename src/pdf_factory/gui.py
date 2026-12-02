@@ -57,7 +57,7 @@ def retry_arguments(value):
     return [item for number in dict.fromkeys(numbers) for item in ("--retry-job", number)]
 
 
-def execution_status(folder, count):
+def execution_status(folder):
     ready = sum(1 for _ in (folder / "pages").glob("p*.json"))
     reviewed = sum(1 for _ in (folder / "proofreading").glob("p*.json"))
     return (f"OCR {ready} · 校对 {reviewed}" if ready or reviewed else
@@ -211,7 +211,7 @@ class FactoryApp:
                 filename = manifest["filename"]
                 label = filename if len(filename) <= 22 else filename[:9] + "…" + filename[-11:]
                 self.tree.insert("", "end", iid=book, text=label,
-                                 values=(count, execution_status(path.parent, count)))
+                                 values=(count, execution_status(path.parent)))
             except (OSError, ValueError, KeyError, TypeError):
                 continue
         if selected in self.books:

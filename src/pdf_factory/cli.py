@@ -18,7 +18,7 @@ from .jobs import export, load, report, run
 def doctor():
     config = dotenv_values(Path(".env"))
     print("Python", sys.version.split()[0], "| SQLite", sqlite3.sqlite_version)
-    for name in ("pymupdf", "pillow", "opencv-python", "httpx", "rapidocr-onnxruntime"):
+    for name in ("pymupdf", "pillow", "opencv-python-headless", "httpx", "rapidocr", "onnxruntime-directml"):
         try:
             print(name, version(name))
         except PackageNotFoundError:
@@ -114,13 +114,10 @@ def main():
                 subprocess.run(["mineru-kit","parse",source,"-o",str(folder/"mineru.md"),
                                 "--tier","basic"],check=True)
             else:
-                repo = Path(__file__).absolute().parents[3]
+                from .searchable import searchable
+
                 print("原版搜索化使用本地 RapidOCR / PP-OCR，在源页面副本叠加隐形文字层。")
-                legacy = repo / ".venv/Scripts/python.exe"
-                python = legacy if legacy.is_file() else sys.executable
-                subprocess.run([str(python),str(repo/"factory/local_search.py"),
-                                source,str((folder/"book_searchable.pdf").absolute())],
-                               cwd=repo,check=True)
+                searchable(Path(source), folder / "book_searchable.pdf")
     except (OSError, ValueError, KeyError, EOFError, sqlite3.Error, subprocess.SubprocessError, httpx.HTTPError) as exc:
         parser.exit(1, f"处理未完成：{exc}\n")
     return 0

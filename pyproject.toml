@@ -1,16 +1,17 @@
 [project]
 name = "pdf-factory"
-version = "0.2.0"
+version = "0.3.0"
 description = "Windows textbook digitization"
 requires-python = ">=3.12,<3.13"
 dependencies = [
     "pymupdf>=1.26,<2",
-    "opencv-python>=4.10,<5",
+    "opencv-python-headless>=4.10,<5",
     "pillow>=11,<14",
     "httpx>=0.28,<1",
     "python-dotenv>=1,<2",
     "pypandoc-binary>=1.17,<2",
-    "rapidocr-onnxruntime==1.2.3",
+    "rapidocr>=3.10,<4",
+    "onnxruntime-directml>=1.24,<2",
 ]
 
 [project.scripts]

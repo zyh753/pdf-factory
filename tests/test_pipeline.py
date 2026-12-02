@@ -4,6 +4,7 @@ import tempfile
 import tomllib
 import unittest
 from pathlib import Path
+from types import SimpleNamespace
 from unittest.mock import patch
 
 import httpx
@@ -22,6 +23,7 @@ from pdf_factory.layout import layout_pdf
 from pdf_factory.review import TASKS
 from pdf_factory.ocr import normalize
 from pdf_factory.export import corrected_text
+from pdf_factory.searchable import searchable
 
 
 class PipelineTest(unittest.TestCase):
@@ -122,6 +124,29 @@ class PipelineTest(unittest.TestCase):
                 self.assertGreater(enhanced.pixel(29, 29)[0], 219)
                 self.assertLess(enhanced.pixel(64, 65)[0], 91)
             self.assertEqual(digest(source), sha)
+
+    def test_searchable_adds_invisible_text_to_rotated_pages(self):
+        ocr = SimpleNamespace(
+            boxes=np.array([[[20, 40], [220, 40], [220, 70], [20, 70]]], dtype=np.float32),
+            txts=["数字电路"],
+        )
+        with tempfile.TemporaryDirectory() as temp:
+            source = Path(temp) / "source.pdf"
+            result = Path(temp) / "searchable.pdf"
+            with pymupdf.open() as doc:
+                page = doc.new_page(width=160, height=140)
+                page.set_rotation(90)
+                doc.save(source)
+            initial_digest = digest(source)
+            with patch("pdf_factory.searchable.load_ocr", return_value=lambda _: ocr):
+                searchable(source, result)
+            with pymupdf.open(source) as original, pymupdf.open(result) as output:
+                before, after = original[0], output[0]
+                self.assertEqual(after.rotation, before.rotation)
+                self.assertEqual(after.get_pixmap().samples, before.get_pixmap().samples)
+                box = after.search_for("数字电路")[0] * after.rotation_matrix
+                self.assertGreater(box.width, box.height)
+            self.assertEqual(digest(source), initial_digest)
 
     def test_layout_export_preserves_rotated_and_cropped_source_page(self):
         with tempfile.TemporaryDirectory() as temp:
